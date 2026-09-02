@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1f33">
+  <title>مينوش نيوز | آخر الأخبار</title>
+  <meta name="description" content="مينوش نيوز - منصة إخبارية عراقية تعرض آخر الأخبار والتحديثات من مصادر متعددة مع إظهار مصدر الخبر.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="author" content="مينوش نيوز">
+  <meta property="og:locale" content="ar_IQ">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="مينوش نيوز">
+  <meta property="og:title" content="مينوش نيوز | آخر الأخبار">
+  <meta property="og:description" content="آخر الأخبار العراقية والعربية والدولية من مصادر متعددة.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/index.css">
+<link rel="manifest" href="site.webmanifest"><script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"مينوش نيوز","inLanguage":"ar-IQ","potentialAction":{"@type":"SearchAction","target":"pages/search.html?q={search_term_string}","query-input":"required name=search_term_string"}}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="images/favicon-48.png">
+<link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+</head>
+<body>
+<div class="top-strip"><div class="container top-strip__inner"><span id="todayLabel">—</span><div class="top-links"><a href="pages/about.html">من نحن</a><a href="pages/contact.html">تواصل معنا</a></div></div></div>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="مينوش نيوز">
+      <span class="brand-mark brand-logo"><img src="images/site-logo.png" alt="شعار مينوش نيوز"></span>
+      <span><strong>مينوش نيوز</strong><small>الخبر بوضوح</small></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="القائمة">☰</button>
+    <nav class="main-nav" id="mainNav"><a class="active" href="index.html">الرئيسية</a><span id="dynamicNavCategories"></span></nav>
+    <a class="search-link" href="pages/search.html" aria-label="بحث">⌕</a>
+  </div>
+</header>
+
+<section class="breaking-wrap" id="breakingWrap" hidden>
+  <div class="container breaking">
+    <span class="breaking-label">عاجل</span>
+    <div class="ticker"><div id="breakingTicker"></div></div>
+  </div>
+</section>
+
+<main>
+  <section class="hero-section">
+    <div class="container">
+      <div class="section-head compact">
+        <div><span class="eyebrow">المشهد الآن</span><h1>أبرز الأخبار</h1></div>
+        <span class="live-dot"><i></i> تحديث مستمر</span>
+      </div>
+      <div class="hero-grid" id="heroGrid">
+        <div class="skeleton hero-skeleton"></div>
+        <div class="side-skeletons"><div class="skeleton"></div><div class="skeleton"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="latest-section">
+    <div class="container layout">
+      <div class="content-col">
+        <div class="section-head"><div><span class="eyebrow">آخر التطورات</span><h2>أحدث الأخبار</h2></div><a href="pages/search.html">عرض الكل</a></div>
+        <div class="news-list" id="latestList"></div>
+        <button class="load-more" id="loadMoreBtn" hidden>تحميل المزيد</button>
+      </div>
+      <aside class="sidebar">
+        <div class="side-card">
+          <div class="side-card__head"><h3>الأكثر قراءة</h3><span>24 ساعة</span></div>
+          <div id="popularList" class="rank-list"></div>
+        </div>
+        <div class="side-card source-note">
+          <span class="source-note__icon">✓</span>
+          <div><strong>الشفافية أولاً</strong><p>نعرض رابط المصدر مع كل خبر ونحافظ على نسب المعلومات إلى مصدرها.</p></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+
+  <section class="category-news-section">
+    <div class="container">
+      <div id="categoryNewsSections"></div>
+    </div>
+  </section>
+
+  <section class="categories-section">
+    <div class="container">
+      <div class="section-head"><div><span class="eyebrow">تصفح حسب الاهتمام</span><h2>الأقسام</h2></div></div>
+      <div class="category-chips" id="categoryChips"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand"><span class="brand-mark brand-logo"><img src="images/site-logo.png" alt="شعار مينوش نيوز"></span><div><strong>مينوش نيوز</strong><p>منصة إخبارية رقمية متعددة المصادر.</p></div></div>
+    <div><h4>روابط</h4><a href="pages/about.html">من نحن</a><a href="pages/contact.html">تواصل معنا</a><a href="pages/privacy.html">سياسة الخصوصية</a><a href="pages/editorial-policy.html">السياسة التحريرية</a><a href="pages/terms.html">شروط الاستخدام</a></div>
+    <div><h4>الأقسام</h4><div id="footerCategories"></div></div>
+  </div>
+  <div class="container footer-bottom"><span>© <span id="year"></span> مينوش نيوز</span><span class="footer-legal"><a href="pages/privacy.html">الخصوصية</a><a href="pages/terms.html">الشروط</a><a href="pages/contact.html">التواصل</a></span></div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/public-site-tracker.js"></script>
+<script src="js/common.js"></script>
+<script src="js/index.js"></script>
+</body>
+</html>
