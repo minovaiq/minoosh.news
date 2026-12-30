@@ -1,6 +1,7 @@
 let offset=0;
 const PAGE=window.NABD_CONFIG?.pageSize||12;
 let firstBatch=[];
+const seenNews=new Set();
 
 function gridCard(n){
  return `<article class="news-card"><a href="pages/article.html?id=${encodeURIComponent(n.id)}">
@@ -10,28 +11,45 @@ function gridCard(n){
     <h3>${escapeHtml(n.title)}</h3>
    </div></a></article>`;
 }
-async function renderCategorySections(cats){
+function renderCategorySections(cats){
  const host=document.getElementById("categoryNewsSections");
- if(!host||!cats?.length){if(host)host.innerHTML="";return}
- const blocks=await Promise.all(cats.map(async c=>{
+ if(!host)return;
+ host.innerHTML="";
+ const observer=typeof IntersectionObserver==="function"?new IntersectionObserver(entries=>{
+  for(const entry of entries) if(entry.isIntersecting){
+   observer.unobserve(entry.target);
+   const load=entry.target.loadNewsSection;
+   if(load)load();
+  }
+ },{rootMargin:"300px"}):null;
+ for(const c of cats||[]){
+  const section=document.createElement("section");
+  section.className="category-block";
+  section.innerHTML=`<div class="section-head"><div><span class="eyebrow">آخر التحديثات</span><h2>${escapeHtml(c.name)}</h2></div>
+      <a href="pages/category.html?slug=${encodeURIComponent(c.slug)}">عرض القسم</a></div>
+      <div class="category-news-grid"></div>`;
+  host.appendChild(section);
+  const grid=section.querySelector(".category-news-grid");
+  const initial=firstBatch.filter(n=>n.category_id===c.id).slice(0,4);
+  if(initial.length===4){grid.innerHTML=initial.map(gridCard).join("");continue;}
+  grid.style.minHeight="220px";
+  section.loadNewsSection=async()=>{
    try{
     const items=await NabdAPI.byCategoryId(c.id,4);
-    if(!items.length)return "";
-    return `<section class="category-block">
-      <div class="section-head"><div><span class="eyebrow">آخر التحديثات</span><h2>${escapeHtml(c.name)}</h2></div>
-      <a href="pages/category.html?slug=${encodeURIComponent(c.slug)}">عرض القسم</a></div>
-      <div class="category-news-grid">${items.map(gridCard).join("")}</div>
-    </section>`;
-   }catch(e){console.warn("CATEGORY_BLOCK_FAILED",c.slug,e);return ""}
- }));
- host.innerHTML=blocks.join("");
+    if(!items.length){section.remove();return;}
+    grid.innerHTML=items.map(gridCard).join("");
+   }catch(e){console.warn("CATEGORY_BLOCK_FAILED",c.slug,e);section.remove();}
+   finally{grid.style.minHeight="";}
+  };
+  if(observer)observer.observe(section);else section.loadNewsSection();
+ }
 }
 
 
-function img(n){return n.image_url?`<img loading="lazy" src="${escapeHtml(n.image_url)}" alt="${escapeHtml(n.title)}" onerror="this.remove()">`:""}
+function img(n,eager=false){return newsImage(n,eager)}
 function heroCard(n,big=false){
  return `<a class="${big?"hero-main":"hero-small"}" href="pages/article.html?id=${encodeURIComponent(n.id)}">
-   ${img(n)}
+   ${img(n,big)}
    <div class="${big?"hero-main__content":"hero-small__content"}">
     <span class="badge">${escapeHtml(n.source_name||"مينوش نيوز")}</span>
     <${big?"h2":"h3"}>${escapeHtml(n.title)}</${big?"h2":"h3"}>
@@ -58,7 +76,7 @@ async function loadInitial(){
   const pop = popResult.status === "fulfilled" ? popResult.value : news.slice(0,6);
   if (catsResult.status === "rejected") console.warn("CATEGORIES_LOAD_FAILED", catsResult.reason);
   if (popResult.status === "rejected") console.warn("POPULAR_LOAD_FAILED", popResult.reason);
-  firstBatch=news; offset=news.length;
+  firstBatch=news; offset=news.length; news.forEach(n=>seenNews.add(n.id));
   if(!news.length){hero.innerHTML=emptyState("لا توجد أخبار منشورة","ستظهر الأخبار هنا فور نشر المحتوى الجديد.");list.innerHTML="";return}
   hero.innerHTML=heroCard(news[0],true)+`<div class="hero-side">${news.slice(1,3).map(n=>heroCard(n)).join("")}</div>`;
   list.innerHTML=news.slice(3).map(listCard).join("") || emptyState();
@@ -77,8 +95,16 @@ async function loadInitial(){
  }
 }
 document.getElementById("loadMoreBtn").onclick=async function(){
- this.disabled=true; const items=await NabdAPI.latest(PAGE,offset); offset+=items.length;
- document.getElementById("latestList").insertAdjacentHTML("beforeend",items.map(listCard).join(""));
- this.disabled=false; if(items.length<PAGE)this.hidden=true;
+ if(this.disabled)return;
+ this.disabled=true;
+ try{
+  const items=await NabdAPI.latest(PAGE,offset);
+  offset+=items.length;
+  const fresh=items.filter(n=>!seenNews.has(n.id));
+  fresh.forEach(n=>seenNews.add(n.id));
+  document.getElementById("latestList").insertAdjacentHTML("beforeend",fresh.map(listCard).join(""));
+  if(items.length<PAGE)this.hidden=true;
+ }catch(e){console.warn("LOAD_MORE_FAILED",e);}
+ finally{this.disabled=false;}
 };
 loadInitial();
