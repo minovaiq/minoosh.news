@@ -90,7 +90,7 @@ function shareButtons(n,url){
      ${n.source_name?`<span>المصدر: ${escapeHtml(n.source_name)}</span>`:""}
      ${Number.isFinite(+n.views)?`<span>${(+n.views)+1} مشاهدة</span>`:""}
    </div>
-   ${n.image_url?`<div class="article-image"><img src="${escapeHtml(n.image_url)}" alt="${escapeHtml(n.title)}" fetchpriority="high"></div>`:""}
+   ${n.image_url?`<div class="article-image">${newsImage(n,true)}</div>`:""}
    ${n.summary?`<div class="article-summary">${escapeHtml(n.summary)}</div>`:""}
    <div class="article-content">${nl2p(n.content)}</div>
    ${shareButtons(n,canonical.toString())}
